@@ -5,6 +5,7 @@ import fs from 'fs';
 import path from 'path';
 import { createRequire } from 'module';
 import FlashcardDeck from '../models/FlashcardDeck.js';
+import { protect } from '../middleware/auth.js';
 
 const require = createRequire(import.meta.url);
 const pdf = require('pdf-parse');
@@ -14,7 +15,7 @@ dotenv.config();
 const router = express.Router();
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
-router.post('/summarize', async (req, res) => {
+router.post('/summarize', protect, async (req, res) => {
   try {
     const { content } = req.body;
     
@@ -35,7 +36,7 @@ router.post('/summarize', async (req, res) => {
   }
 });
 
-router.post('/chat', async (req, res) => {
+router.post('/chat', protect, async (req, res) => {
   try {
     const { message, context } = req.body;
     
@@ -60,7 +61,7 @@ router.post('/chat', async (req, res) => {
   }
 });
 
-router.post('/quiz', async (req, res) => {
+router.post('/quiz', protect, async (req, res) => {
   try {
     const { content } = req.body;
     
@@ -83,7 +84,7 @@ router.post('/quiz', async (req, res) => {
   }
 });
 
-router.post('/context-summarize', async (req, res) => {
+router.post('/context-summarize', protect, async (req, res) => {
   try {
     const { selectedText, pageContext } = req.body;
     
@@ -110,7 +111,7 @@ router.post('/context-summarize', async (req, res) => {
   }
 });
 
-router.post('/summarize-document', async (req, res) => {
+router.post('/summarize-document', protect, async (req, res) => {
   try {
     const { filename } = req.body;
     if (!filename) {
@@ -143,7 +144,7 @@ router.post('/summarize-document', async (req, res) => {
   }
 });
 
-router.post('/generate-flashcards', async (req, res) => {
+router.post('/generate-flashcards', protect, async (req, res) => {
   try {
     const { title, content } = req.body;
     
@@ -165,6 +166,7 @@ router.post('/generate-flashcards', async (req, res) => {
     const cards = JSON.parse(cleanJson);
     
     const deck = new FlashcardDeck({
+      user: req.user.id,
       title: title || 'Generated Flashcards',
       source: 'Note AI',
       cards: cards
@@ -178,7 +180,7 @@ router.post('/generate-flashcards', async (req, res) => {
   }
 });
 
-router.post('/generate-document-flashcards', async (req, res) => {
+router.post('/generate-document-flashcards', protect, async (req, res) => {
   try {
     const { filename, title } = req.body;
     if (!filename) {
@@ -216,6 +218,7 @@ router.post('/generate-document-flashcards', async (req, res) => {
     const cards = JSON.parse(cleanJson);
     
     const deck = new FlashcardDeck({
+      user: req.user.id,
       title: title || filename,
       source: 'PDF AI',
       cards: cards

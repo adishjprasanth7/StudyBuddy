@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import path from 'path';
+import authRouter from './routes/auth.js';
 import notesRouter from './routes/notes.js';
 import materialsRouter from './routes/materials.js';
 import goalsRouter from './routes/goals.js';
@@ -18,6 +19,7 @@ app.use(express.json());
 app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
 
 // Routes
+app.use('/api/auth', authRouter);
 app.use('/api/notes', notesRouter);
 app.use('/api/materials', materialsRouter);
 app.use('/api/goals', goalsRouter);
