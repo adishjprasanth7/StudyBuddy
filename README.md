@@ -30,12 +30,6 @@ Before you begin, ensure you have met the following requirements:
 *   [MongoDB](https://www.mongodb.com/) (running locally or via MongoDB Atlas)
 *   A [Google Gemini API Key](https://aistudio.google.com/app/apikey)
 
-## Demo Video
-
-<video src="https://github.com/adishjprasanth7/StudyBuddy/raw/refs/heads/main/Demo.mp4" controls width="100%">
-  Your browser does not support the video tag.
-</video>
-
 ## 📦 Installation & Setup
 
 1. **Clone the repository:**
